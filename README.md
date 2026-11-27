@@ -1,106 +1,71 @@
-# Termix
+# Ramp
 
-Termix is a Rust-based music player project under development.
+Ramp is a small music player I'm building while learning Rust. It plays one audio file from the command line, shows its title, artist, and album, and lets you control playback with a few keys.
 
-## Recent Learning
+## What it can do
 
-The project now demonstrates Rust variable bindings:
+- Play an audio file
+- Show its title, artist, and album when that information is in the file
+- Pause or resume playback
+- Turn the volume up or down
+- Quit playback
 
-- Variables are immutable by default.
-- Use `mut` when a variable needs to be changed after it is created.
-- Immutable and mutable bindings help make changes to program state explicit.
+## Requirements
 
-- Signed and unsigned variables 
-    why do we use signed and unsigned variables?
-    -> because, to avoid any bugs during bitwise operation 
-    signed i8 have range from -128 to 127
-    unsigned u8 have range from 0 to 255
+- Rust and Cargo
+- An audio file to play
 
-    integers type
-    i8          u8
-    i16         u16
-    i32         u32
-    i64         u64
-    i128
-    
-    floating point types
-    f32
-    f64
+## Run on Linux
 
-    boolean type
-    true and false
+From the project folder, run:
 
-    character and string
-    char stors unicode character like A, B sigle character
+```bash
+cargo run --release -- "Songs/O Rangrez.mp3"
+```
 
-    string :
-        &str borrows or referes existing text
-        String owns its text 
-        these are important for memory management
+You can use a different file by replacing the path with the path to your audio file.
 
-    compound type
-    group multiple values
-'''
-    tuple
-    let song_info =" ("Desi Girl","SEL", 4.34);
+## Run natively on Windows from WSL
 
-    it can be acessed as :
-        println!("{}", song_info.0);
-        println!("{}", song_info.1);
-        println!("{}", song_info.2);
+I develop in WSL, but playback there had crackling, popping, and static. This kind of glitch can happen when an audio buffer runs out before the next chunk of sound is ready. WSL2 sends audio through a virtualized bridge to Windows, and small timing delays along that path can cause buffer underruns.
 
-    Array
-    let playlist = ["song_1", "song_2", "song_3"];
+Running the Windows `.exe` natively avoids WSL's audio bridge and lets the player use Windows' audio output directly. That gives the audio a more reliable path and avoids the glitches I was hearing.
 
-    println!("{}", playlist[0]);
+First, install the MinGW cross-compiler and add Rust's Windows target:
 
-Function:
-    fn main(){
-        println!("Hello world!");
-    }
-
-    #######
-    fn song_info(){
-        println!("this is the song info");
-    }
-    fn main(){
-        song_info();
-    }
-
-    ########
-    fn show_song(title)
-
-Memory
-'''
-
-finally listen to o rangrez thrugh rust code
-
-using : cargo run --release -- "Songs/O Rangrez.mp3"
-
-had to cross complied the code for windows as i was using wsl and made the program run natively on windows from wsl
-
-commands for this are
+```bash
 sudo apt update
 sudo apt install -y mingw-w64
-
 rustup target add x86_64-pc-windows-gnu
+```
 
+From the project folder, build the Windows version:
 
+```bash
+cargo build --release --target x86_64-pc-windows-gnu
+```
+
+The Windows executable is currently named `termix.exe` because the Cargo package still uses the old name. Run it with a Windows-style path to your audio file:
+
+```bash
 ./target/x86_64-pc-windows-gnu/release/termix.exe "$(wslpath -w 'Songs/O Rangrez.mp3')"
+```
 
+Keep the quotes around the `wslpath` command, especially if your file or folder names contain spaces. To play another file, replace `Songs/O Rangrez.mp3` with its path relative to the project folder.
 
-i had to do this because i was getting some disturbance while playing from wsl because of wsl audio bridge so for now i ran the program natively 
-will fix this soon 
+## Controls
 
+Once the player starts, enter one of these commands and press Enter:
 
-to play the song 
+| Key | Action |
+| --- | --- |
+| `p` | Pause or resume |
+| `+` | Turn the volume up |
+| `-` | Turn the volume down |
+| `q` | Quit |
 
-cd termix and
- ./target/x86_64-pc-windows-gnu/release/termix.exe "$(wslpath -w 'Songs/O Rangrez.mp3')"
-
+That's pretty much the whole project for now. I hate windows, but at least this gets the audio playing.
 
 ## Author
 
 Oxyraptor
-
-
