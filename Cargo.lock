@@ -799,6 +799,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "fein"
+version = "0.1.0"
+dependencies = [
+ "crossterm",
+ "dirs",
+ "image",
+ "lofty",
+ "ratatui",
+ "ratatui-image",
+ "rodio",
+ "walkdir",
+]
+
+[[package]]
 name = "filedescriptor"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2083,20 +2097,6 @@ name = "radium"
 version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dc33ff2d4973d518d823d61aa239014831e521c75da58e3df4840d3f47749d09"
-
-[[package]]
-name = "ramp-player"
-version = "0.1.0"
-dependencies = [
- "crossterm",
- "dirs",
- "image",
- "lofty",
- "ratatui",
- "ratatui-image",
- "rodio",
- "walkdir",
-]
 
 [[package]]
 name = "rand"
