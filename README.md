@@ -26,6 +26,8 @@ embedded album art and metadata, and follow playback with a live spectrogram.
 - **Playlist and spectrogram** side by side in the main panel.
 - **Playback progress and controls** along the bottom.
 
+![fein terminal music player interface](assets/fein-interface.png)
+
 When a folder is opened, fein lists supported audio files directly inside it
 in alphabetical order. It does not scan subfolders.
 
