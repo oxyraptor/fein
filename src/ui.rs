@@ -8,6 +8,9 @@ use ratatui::style::{Color, Modifier, Style};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::{Block, Borders, Gauge, Paragraph};
 use ratatui::{DefaultTerminal, Frame};
+use ratatui_image::StatefulImage;
+use ratatui_image::picker::Picker;
+use ratatui_image::protocol::StatefulProtocol;
 
 use crate::audio::AudioCommand;
 use crate::metedata::TrackInfo;
@@ -15,6 +18,7 @@ use crate::metedata::TrackInfo;
 pub struct App {
     track_info: TrackInfo,
     audio_tx: Sender<AudioCommand>,
+    image_state: Option<StatefulProtocol>,
     is_paused: bool,
     volume: f32,
     should_quit: bool,
@@ -23,10 +27,16 @@ pub struct App {
 }
 
 impl App {
-    pub fn new(track_info: TrackInfo, audio_tx: Sender<AudioCommand>) -> Self {
+    pub fn new(track_info: TrackInfo, audio_tx: Sender<AudioCommand>, picker: Picker) -> Self {
+        let image_state = track_info
+            .cover_art
+            .as_ref()
+            .and_then(|bytes| image::load_from_memory(bytes).ok())
+            .map(|dyn_img| picker.new_resize_protocol(dyn_img));
         Self {
             track_info,
             audio_tx,
+            image_state,
             is_paused: false,
             volume: 1.0,
             should_quit: false,
@@ -87,8 +97,7 @@ impl App {
         Ok(())
     }
 
-    fn draw(&self, frame: &mut Frame) {
-        // Divide screen vertically: Main area, Progress bar, Footer
+    fn draw(&mut self, frame: &mut Frame) {
         let vertical_chunks = Layout::vertical([
             Constraint::Min(6),    // Top/Main area
             Constraint::Length(3), // Middle progress bar
@@ -96,20 +105,30 @@ impl App {
         ])
         .split(frame.area());
 
-        // Split top area horizontally: Left placeholder for Milestone 5 art, Right for metadata
         let top_chunks = Layout::horizontal([
             Constraint::Length(20), // Reserved space for album art thumbnail
             Constraint::Min(20),    // Track metadata
         ])
         .split(vertical_chunks[0]);
 
-        // 1. Left Box: Album Art Placeholder
+        let cover_block = Block::default().borders(Borders::ALL).title(" Cover ");
+        let inner_area = cover_block.inner(top_chunks[0]);
+        frame.render_widget(cover_block, top_chunks[0]);
+
+        if let Some(protocol) = self.image_state.as_mut() {
+            let image_widget = StatefulImage::default();
+            frame.render_stateful_widget(image_widget, inner_area, protocol);
+        } else {
+            let fallback =
+                Paragraph::new("No Cover Art").style(Style::default().fg(Color::DarkGray));
+            frame.render_widget(fallback, inner_area);
+        }
+
         let art_placeholder = Paragraph::new("\n  [ Album Art ]\n  (Milestone 5)")
             .style(Style::default().fg(Color::DarkGray))
             .block(Block::default().borders(Borders::ALL).title(" Cover "));
         frame.render_widget(art_placeholder, top_chunks[0]);
 
-        // 2. Right Box: Track Metadata
         let metadata_lines = vec![
             Line::from(vec![
                 Span::styled("Title:  ", Style::default().fg(Color::DarkGray)),
@@ -137,7 +156,6 @@ impl App {
         );
         frame.render_widget(info_widget, top_chunks[1]);
 
-        // 3. Middle Area: Progress Bar Gauge
         let total_secs = self.track_info.duration.as_secs_f64();
         let ratio = if total_secs > 0.0 {
             (self.elapsed.as_secs_f64() / total_secs).clamp(0.0, 1.0)
@@ -158,7 +176,6 @@ impl App {
             .label(progress_label);
         frame.render_widget(gauge, vertical_chunks[1]);
 
-        // 4. Bottom Area: Status & Controls Footer
         let status_text = if self.is_paused { "PAUSED" } else { "PLAYING" };
         let status_color = if self.is_paused {
             Color::Yellow
