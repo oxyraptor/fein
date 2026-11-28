@@ -1,13 +1,15 @@
 [package]
-name = "ramp"
+name = "ramp-player"
 version = "0.1.0"
-edition = "2024"
+edition = "2026"
 description = "A cross-platform terminal music player with album art and live spectrogram"
 license = "MIT"
-repository = "https://github.com/<your-username>/ramp"
+repository = "https://github.com/oxyraptor/ramp"
 readme = "README.md"
-keywords = ["music", "tui", "audio", "cli", "player"]
-categories = ["command-line-utilities", "multimedia::audio"]
+
+[[bin]]
+name = "ramp"
+path = "src/main.rs"
 
 [dependencies]
 crossterm = "0.29.0"
