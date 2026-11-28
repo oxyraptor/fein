@@ -2,11 +2,22 @@
 name = "ramp"
 version = "0.1.0"
 edition = "2024"
+description = "A cross-platform terminal music player with album art and live spectrogram"
+license = "MIT"
+repository = "https://github.com/<your-username>/ramp"
+readme = "README.md"
+keywords = ["music", "tui", "audio", "cli", "player"]
+categories = ["command-line-utilities", "multimedia::audio"]
 
 [dependencies]
 crossterm = "0.29.0"
+dirs = "7.0.0"
 image = "0.25.10"
 lofty = "0.25.5"
 ratatui = "0.30.2"
-ratatui-image = { version = "11.1.0", default-features = false, features = ["image-defaults", "crossterm"] }
+ratatui-image = { version = "11.1.0", default-features = false, features = [
+    "image-defaults",
+    "crossterm",
+] }
 rodio = { version = "0.23.0", features = ["symphonia-all"] }
+walkdir = "2.5.1"
