@@ -1,2 +1,10 @@
+cat << 'EOF' > .gitignore
 /target
-/Songs/
+Songs/
+*.mp3
+*.flac
+*.wav
+*.ogg
+*.m4a
+*.aac
+EOF
