@@ -39,8 +39,25 @@ graphics protocol is unavailable.
 
 ## Availability
 
-Prebuilt installers and packages for Linux, macOS, and Windows are not
-currently available. You can build and run fein from source as described below.
+Download the latest [fein release](https://github.com/oxyraptor/ramp/releases/latest)
+for Linux, macOS, or Windows. Release `v0.1.0` includes:
+
+| Platform | Download |
+| :--- | :--- |
+| Linux x86_64 | [`.tar.gz`](https://github.com/oxyraptor/ramp/releases/download/v0.1.0/fein-linux-x86_64.tar.gz) or [`.deb`](https://github.com/oxyraptor/ramp/releases/download/v0.1.0/fein_0.1.0-1_amd64.deb) |
+| macOS Apple Silicon | [`.tar.gz`](https://github.com/oxyraptor/ramp/releases/download/v0.1.0/fein-macos-arm64.tar.gz) |
+| macOS Intel | [`.tar.gz`](https://github.com/oxyraptor/ramp/releases/download/v0.1.0/fein-macos-x86_64.tar.gz) |
+| Windows x86_64 | [`.zip`](https://github.com/oxyraptor/ramp/releases/download/v0.1.0/fein-windows-x86_64.zip) |
+
+Extract the archive, then run `fein` from a terminal. Ubuntu/Debian users can
+instead install the `.deb` package:
+
+```bash
+sudo apt install ./fein_0.1.0-1_amd64.deb
+fein
+```
+
+You can also build and run fein from source as described below.
 
 ## Building from source
 
