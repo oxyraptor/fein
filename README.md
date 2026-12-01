@@ -72,8 +72,8 @@ You can also build and run fein from source as described below.
 Clone the repository and build:
 
 ```bash
-git clone https://github.com/oxyraptor/ramp.git
-cd ramp
+git clone https://github.com/oxyraptor/fein.git
+cd fein
 cargo build --release
 ```
 
